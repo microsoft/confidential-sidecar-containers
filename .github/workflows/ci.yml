@@ -162,7 +162,7 @@ jobs:
       if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
       uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
       with:
-        client-id: ${{ secrets.MANAGED_ID_CLIENT_ID }}
+        client-id: ${{ secrets.MANAGED_ID_CLIENT_ID_2 }}
         tenant-id: ${{ secrets.MANAGED_ID_TENANT_ID }}
         subscription-id: ${{ vars.SUBSCRIPTION }}
 
@@ -209,7 +209,7 @@ jobs:
       - name: Log into Azure
         uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
         with:
-          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID }}
+          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID_2 }}
           tenant-id: ${{ secrets.MANAGED_ID_TENANT_ID }}
           subscription-id: ${{ vars.SUBSCRIPTION }}
 
@@ -228,7 +228,7 @@ jobs:
       - name: Re-Log into Azure
         uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
         with:
-          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID }}
+          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID_2 }}
           tenant-id: ${{ secrets.MANAGED_ID_TENANT_ID }}
           subscription-id: ${{ vars.SUBSCRIPTION }}
 
@@ -267,7 +267,7 @@ jobs:
       - name: Log into Azure
         uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
         with:
-          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID }}
+          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID_2 }}
           tenant-id: ${{ secrets.MANAGED_ID_TENANT_ID }}
           subscription-id: ${{ vars.SUBSCRIPTION }}
 

@@ -10,7 +10,7 @@ permissions:
   contents: write # needed to create release
   attestations: write
   packages: write
-      
+
 env:
   GO_VERSION: "1.27.x"
 
@@ -67,7 +67,7 @@ jobs:
         env:
           GOOS: windows
           GOARCH: amd64
-  
+
       - name: Upload Executables
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -99,12 +99,12 @@ jobs:
       - name: Log in to Azure
         uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
         with:
-          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID }}
+          client-id: ${{ secrets.MANAGED_ID_CLIENT_ID_2 }}
           tenant-id: ${{ secrets.MANAGED_ID_TENANT_ID }}
           subscription-id: ${{ vars.SUBSCRIPTION }}
 
       - name: Log in to Azure Container Registry
-        run: | 
+        run: |
           source cacitesting.env
           echo "REGISTRY=$REGISTRY" >> $GITHUB_ENV
           az acr login --name $REGISTRY
@@ -140,7 +140,7 @@ jobs:
           subject-name: ${{ env.REGISTRY }}/encfs
           subject-digest: '${{steps.build-encfs.outputs.digest}}'
           push-to-registry: true
-          
+
       - name: Publish release
         uses: softprops/action-gh-release@01570a1f39cb168c169c802c3bceb9e93fb10974 # v2.1.0
         with:
