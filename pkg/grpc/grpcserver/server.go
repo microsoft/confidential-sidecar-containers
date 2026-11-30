@@ -172,13 +172,10 @@ func directWrap(optsdata []byte, key_path string) ([]byte, error) {
 
 func (s *Server) WrapKey(c context.Context, grpcInput *key_provider.KeyProviderKeyWrapProtocolInput) (*key_provider.KeyProviderKeyWrapProtocolOutput, error) {
 	var input keyProviderInput
-	str := string(grpcInput.KeyProviderKeyWrapProtocolInput)
 	err := json.Unmarshal(grpcInput.KeyProviderKeyWrapProtocolInput, &input)
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "Ill-formed key provider input: %v. Error: %v\n%s", str, err.Error(), skr.ERROR_STRING)
+		return nil, status.Errorf(codes.InvalidArgument, "Ill-formed key provider input\n%s", skr.ERROR_STRING)
 	}
-	logrus.Printf("Key provider input: %v", input)
-
 	var ec = input.KeyWrapParams.Ec
 	if len(ec.Parameters["attestation-agent"]) == 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "attestation-agent must be specified in the encryption config parameters: %v\n%s", ec, skr.ERROR_STRING)
@@ -223,6 +220,7 @@ func (s *Server) UnWrapKey(c context.Context, grpcInput *key_provider.KeyProvide
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "Ill-formed key provider input: %v. Error: %v\n%s", str, err.Error(), skr.ERROR_STRING)
 	}
+	// This input is safe to print. The unwrap input contains the encrypted key, not the plaintext key.
 	logrus.Printf("Key provider input: %v", input)
 
 	var dc = input.KeyUnwrapParams.Dc

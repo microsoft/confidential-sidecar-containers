@@ -32,14 +32,16 @@ func tokenRefresher(identity common.Identity) func(azblob.TokenCredential) time.
 		currentToken := credential.Token()
 		// JWT tokens comprise three fields. the second field is the payload (or claims).
 		// we care about the `aud` attribute of the payload
+		// currentTokenFields[0] is the header,
+		// currentTokenFields[1] is the payload, currentTokenFields[2] is the signature.
 		currentTokenFields := strings.Split(currentToken, ".")
-		logrus.Debugf("Current token fields: %v", currentTokenFields)
 
 		payload, err := base64.RawURLEncoding.DecodeString(currentTokenFields[1])
 		if err != nil {
 			logrus.Errorf("Error decoding base64 token payload: %s", err)
 			return 0
 		}
+		// This payload is safe to print as it is not a secret.
 		logrus.Debugf("Current token payload: %s", string(payload))
 
 		var payloadMap map[string]interface{}

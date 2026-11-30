@@ -20,8 +20,6 @@ if [ -n "${LogLevel}" ]; then
   CmdlineArgs="${CmdlineArgs} -loglevel ${LogLevel}"
 fi
 
-echo CmdlineArgs = $CmdlineArgs
-
 cleanup_unmount() {
   mount_array=$(process_encoded_string $EncfsSideCarArgs)
   echo "Cleaning up by unmounting the following remote filesystem folder."
