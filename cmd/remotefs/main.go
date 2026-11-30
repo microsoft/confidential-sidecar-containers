@@ -91,7 +91,6 @@ func main() {
 	logrus.Infof("Args:")
 	logrus.Infof("   Log Level: %s", *logLevel)
 	logrus.Infof("   Log File:  %s", *logFile)
-	logrus.Debugf("   base64:    %s", *base64string)
 
 	logrus.Info("Creating temporary directory")
 	tempDir, err := os.MkdirTemp("", "remotefs")

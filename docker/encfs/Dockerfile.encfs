@@ -16,3 +16,5 @@ ENV BUILD_DIR=/go/src/github.com/microsoft/confidential-sidecar-containers
 COPY --from=build ${BUILD_DIR}/docker/encfs/encfs.sh /
 
 RUN chmod +x /*.sh; date > /made-date
+
+CMD ["/encfs.sh"]
